@@ -15,6 +15,14 @@ const transactionSchema = new mongoose.Schema({
         required: [true, "Transaction must be associated with a to account" ],
         index: true
     },
+    status: {
+        type: string,
+        enum : {
+            values: ["PENDING", "COMPLETED", "FAILED"],
+            message: "Transaction status can only be PENDING, COMPLETED, FAILED or REVERSED",
+        },
+        default: "PENDING"
+    },
     amount: {
         type: Number,
         required: [true, "Amount is required for creating a transaction "],
